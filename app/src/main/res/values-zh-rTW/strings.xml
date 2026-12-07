@@ -104,7 +104,7 @@
     <string name="subdirectory_desc">儲存檔案到以相應欄位命名的資料夾</string>
     <string name="permission_issue_desc">不支援 Download/ 和 Documents/ 以外的目錄</string>
     <string name="battery_configuration">電池配置</string>
-    <string name="service_title">Seal 正在下載…</string>
+    <string name="service_title">Lumìria 正在下載…</string>
     <string name="unknown_error">未知錯誤</string>
     <string name="translate">翻譯</string>
     <string name="translate_desc">在 Hosted Weblate 上協助翻譯此應用程式</string>

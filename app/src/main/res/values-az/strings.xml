@@ -122,7 +122,7 @@
     <string name="download_directory_desc">Video və səs faylların haradasa saxlamaq üçün seç</string>
     <string name="subdirectory">Alt kataloqda saxla</string>
     <string name="permission_issue">Saxlama icazəsi problemi</string>
-    <string name="service_title">Seal yükləyir…</string>
+    <string name="service_title">Lumìria yükləyir…</string>
     <string name="unknown_error">Naməlum xəta</string>
     <string name="translate">Tərcümə et</string>
     <string name="translate_desc">Hosted Weblate-də bu tətbiqi tərcümə etməyə kömək et</string>

@@ -120,7 +120,7 @@
     <string name="share_fail_msg">Impossibile abbinare l\'URL al contenuto condiviso</string>
     <string name="subdirectory">Salva in una sottodirectory</string>
     <string name="battery_configuration">Configurazione della batteria</string>
-    <string name="service_title">Seal sta scaricando…</string>
+    <string name="service_title">Lumìria sta scaricando…</string>
     <string name="subdirectory_desc">Salva i file in cartelle chiamate come i rispettivi siti web</string>
     <string name="permission_issue">Problema relativo all\'autorizzazione di archiviazione</string>
     <string name="translate_desc">Contribuisci a tradurre questa applicazione su Hosted Weblate</string>

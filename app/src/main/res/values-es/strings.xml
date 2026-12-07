@@ -122,7 +122,7 @@
     <string name="permission_issue_desc">Directorios fuera de las carpetas «Download/» y «Documents/» no están soportados</string>
     <string name="battery_configuration">Configuración de la batería</string>
     <string name="battery_configuration_desc">Ignorar la optimización de la batería para esta aplicación en segundo plano</string>
-    <string name="service_title">Seal está descargando…</string>
+    <string name="service_title">Lumìria está descargando…</string>
     <string name="unknown_error">Ha ocurrido un error desconocido</string>
     <string name="translate">Traducir</string>
     <string name="translate_desc">Ayuda a traducir esta aplicación en Hosted Weblate</string>

@@ -20,7 +20,10 @@ import okhttp3.internal.closeQuietly
 const val AUDIO_REGEX = "(mp3|aac|opus|m4a)$"
 const val THUMBNAIL_REGEX = "\\.(jpg|png)$"
 const val SUBTITLE_REGEX = "\\.(lrc|vtt|srt|ass|json3|srv.|ttml)$"
-private const val PRIVATE_DIRECTORY_SUFFIX = ".Seal"
+private const val DOWNLOAD_DIRECTORY_NAME = "Lumìria"
+private const val LEGACY_DOWNLOAD_DIRECTORY_NAME = "Seal"
+private const val PRIVATE_DIRECTORY_SUFFIX = ".Lumìria"
+private const val LEGACY_PRIVATE_DIRECTORY_SUFFIX = ".Seal"
 
 object FileUtil {
     fun openFileFromResult(downloadResult: Result<List<String>>) {
@@ -195,14 +198,38 @@ object FileUtil {
     fun Context.getInternalTempDir() = File(filesDir, "tmp")
 
     internal fun getExternalDownloadDirectory() =
-        File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Seal")
-            .also { it.mkdir() }
+        File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                DOWNLOAD_DIRECTORY_NAME,
+            )
+            .also { directory ->
+                val legacyDirectory =
+                    File(
+                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                        LEGACY_DOWNLOAD_DIRECTORY_NAME,
+                    )
+                if (!directory.exists() && legacyDirectory.exists()) {
+                    legacyDirectory.renameTo(directory)
+                }
+                directory.mkdir()
+            }
 
     internal fun getExternalPrivateDownloadDirectory() =
         File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            PRIVATE_DIRECTORY_SUFFIX,
-        )
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                PRIVATE_DIRECTORY_SUFFIX,
+            )
+            .also { directory ->
+                val legacyDirectory =
+                    File(
+                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                        LEGACY_PRIVATE_DIRECTORY_SUFFIX,
+                    )
+                if (!directory.exists() && legacyDirectory.exists()) {
+                    legacyDirectory.renameTo(directory)
+                }
+                directory.mkdir()
+            }
 
     fun File.createEmptyFile(fileName: String): Result<File> =
         this.runCatching {

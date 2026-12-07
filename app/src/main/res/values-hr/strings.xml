@@ -88,7 +88,7 @@
     <string name="permission_issue_desc">Direktoriji izvan Preuzimanja/ i Dokumenti/ nisu podržani</string>
     <string name="battery_configuration">Konfiguracija baterije</string>
     <string name="battery_configuration_desc">Ignorirajte optimizaciju baterije kako bi aplikacija mogla preuzimati u pozadini</string>
-    <string name="service_title">Seal preuzima…</string>
+    <string name="service_title">Lumìria preuzima…</string>
     <string name="unknown_error">Nepoznata greška</string>
     <string name="translate_desc">Pomognite prevesti ovu aplikaciju pomoću Hosted Weblate</string>
     <string name="prefix">Predložak puta</string>

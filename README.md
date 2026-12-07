@@ -95,8 +95,8 @@ Leia [SIGNING.md](SIGNING.md) para o modelo manual e os nomes exatos dos secrets
 A publicação oficial é feita por tag:
 
 ```bash
-git tag -a v2.0.0-alpha.5 -m "Lumiria 2.0.0-alpha.5"
-git push origin v2.0.0-alpha.5
+git tag -a v1.0.0 -m "Lumiria 1.0.0"
+git push origin v1.0.0
 ```
 
 O workflow então:

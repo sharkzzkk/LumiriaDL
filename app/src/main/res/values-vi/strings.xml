@@ -138,7 +138,7 @@
     <string name="permission_issue_desc">Các đường dẫn ngoài Download/ và Documents/ không được hỗ trợ</string>
     <string name="battery_configuration">Cấu hình pin</string>
     <string name="battery_configuration_desc">Bỏ qua Tối ưu hóa pin để ứng dụng này tải xuống trong nền</string>
-    <string name="service_title">Seal đang tải xuống…</string>
+    <string name="service_title">Lumìria đang tải xuống…</string>
     <string name="unknown_error">Lỗi không xác định</string>
     <string name="translate">Dịch</string>
     <string name="translate_desc">Giúp dịch ứng dụng này trên Hosted Weblate</string>

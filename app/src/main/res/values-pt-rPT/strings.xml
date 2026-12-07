@@ -167,7 +167,7 @@
     <string name="enable_experimental_feature">Ativar a funcionalidade experimental?</string>
     <string name="running_tasks">Tarefas em curso</string>
     <string name="general_settings">Geral</string>
-    <string name="service_title">O Seal está a descarregar…</string>
+    <string name="service_title">O Lumìria está a descarregar…</string>
     <string name="ua_header">Cabeçalho de requisição User-Agent</string>
     <string name="show_logs">Mostrar registo</string>
     <string name="print_details_desc">Imprimir mensagens detalhadas durante o descarregamento</string>

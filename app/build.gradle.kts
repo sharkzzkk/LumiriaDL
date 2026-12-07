@@ -52,7 +52,7 @@ android {
         applicationId = "com.dev.lumiria"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200_000_150
+        versionCode = 100_000_400
         check(versionCode == currentVersionCode)
 
         versionName = baseVersionName

@@ -54,12 +54,12 @@ O parâmetro `-PnoSplits` usa o ABI definido em `ABI_FILTERS` no `gradle.propert
 
 ## Alterando a versão
 
-A versão é definida em `buildSrc/src/main/kotlin/Version.kt`. O formato atual é `2.0.0-alpha.5`. Ao alterar a versão:
+A versão é definida em `buildSrc/src/main/kotlin/Version.kt`. A versão estável atual é `1.0.0`. Ao alterar a versão:
 
 1. Atualize `currentVersion`.
 2. Confirme que o `versionCode` derivado continua compatível com o `defaultConfig`.
 3. Compile a variante release.
-4. Crie uma tag correspondente, por exemplo `v2.0.0-alpha.6`.
+4. Crie uma tag correspondente, por exemplo `v1.0.1`.
 
 ## Pull requests
 

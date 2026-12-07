@@ -30,24 +30,24 @@ O script `setup-signing.sh` configura esses secrets usando a CLI `gh`. A mesma k
 
    ```bash
    git add .
-   git commit -m "Prepare Lumiria 2.0.0-alpha.6"
+   git commit -m "Prepare Lumiria 1.0.0"
    git push origin main
    ```
 
 5. Crie e envie a tag anotada:
 
    ```bash
-   git tag -a v2.0.0-alpha.6 -m "Lumiria 2.0.0-alpha.6"
-   git push origin v2.0.0-alpha.6
+   git tag -a v1.0.0 -m "Lumiria 1.0.0"
+   git push origin v1.0.0
    ```
 
 6. Acompanhe a execução em [Actions](https://github.com/sharkzzkk/LumiriaDL/actions).
 
 ## O que a pipeline publica
 
-Para uma tag `v2.0.0-alpha.6`, o workflow publica:
+Para uma tag `v1.0.0`, o workflow publica:
 
-- `Lumiria-2.0.0-alpha.6-arm64-v8a.apk` — APK assinado;
+- `Lumiria-1.0.0-arm64-v8a.apk` — APK assinado;
 - `SHA256SUMS.txt` — checksum SHA-256 do APK;
 - notas da versão com versão, arquitetura, SDK, instalação e avisos.
 
@@ -56,15 +56,15 @@ Tags com `alpha`, `beta` ou `rc` viram Releases marcadas como **pre-release**. T
 ## Verificação pós-release
 
 ```bash
-gh release view v2.0.0-alpha.6 --repo sharkzzkk/LumiriaDL
-gh release download v2.0.0-alpha.6 --repo sharkzzkk/LumiriaDL
+gh release view v1.0.0 --repo sharkzzkk/LumiriaDL
+gh release download v1.0.0 --repo sharkzzkk/LumiriaDL
 sha256sum -c SHA256SUMS.txt
 ```
 
 Também valide a assinatura localmente com `apksigner` quando o Android SDK estiver disponível:
 
 ```bash
-apksigner verify --verbose Lumiria-2.0.0-alpha.6-arm64-v8a.apk
+apksigner verify --verbose Lumiria-1.0.0-arm64-v8a.apk
 ```
 
 ## Falhas comuns

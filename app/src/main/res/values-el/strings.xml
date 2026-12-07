@@ -290,7 +290,7 @@
     <string name="concurrent_download">Λήψη με πολλαπλά νήματα</string>
     <string name="download_range_selection">Επιλογή λίστας αναπαραγωγής</string>
     <string name="permission_issue_desc">Δεν υποστηρίζονται κατάλογοι εκτός των Download/ και Documents/</string>
-    <string name="service_title">Η Seal κατεβάζει…</string>
+    <string name="service_title">Η Lumìria κατεβάζει…</string>
     <string name="unknown_error">Άγνωστο σφάλμα</string>
     <string name="translate">Μεταφράστε</string>
     <string name="translate_desc">Βοήθεια για τη μετάφραση αυτής της εφαρμογής στο Hosted Weblate</string>
