@@ -1,12 +1,17 @@
-# Android release signing
 
-Release signing is intentionally kept out of Git. The Gradle build reads `keystore.properties` when it exists; copy `keystore.properties.example` for local builds and fill it with the path and passwords for your keystore.
+## Configuração automática no Termux
 
-For GitHub Actions, configure these repository secrets:
+Com `gh auth login` já concluído, execute na raiz do projeto:
 
-- `ANDROID_KEYSTORE_BASE64`: base64-encoded `.jks` or `.keystore` file
-- `ANDROID_KEYSTORE_PASSWORD`: keystore password
-- `ANDROID_KEY_ALIAS`: signing key alias
-- `ANDROID_KEY_PASSWORD`: signing key password
+```sh
+pkg install git gh openjdk-21 coreutils
+bash setup-signing.sh
+```
 
-The workflow `.github/workflows/android-release.yml` reconstructs the keystore temporarily, creates `keystore.properties`, builds `genericRelease`, and uploads the signed APK as a workflow artifact. Neither the keystore nor `keystore.properties` is committed.
+O script `setup-signing.sh` detecta `sharkzzkk/LumiriaDL` pelo remoto Git, gera ou reutiliza a keystore em `~/.config/lumiria/`, cria o `keystore.properties` local (ignorado pelo Git) e envia os quatro secrets ao GitHub com `gh secret set`. A keystore nunca é adicionada ao repositório.
+
+Para usar outro destino sem alterar o script:
+
+```sh
+GH_REPO=owner/repository bash setup-signing.sh
+```
