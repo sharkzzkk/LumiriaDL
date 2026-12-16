@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Lumìria Vídeo Downloader</string>
+    <string name="app_name" translatable="false">Lumìria Media Downloader</string>
     <string name="tab_commands">Commands</string>
     <string name="video_directory">Video folder</string>
     <string name="extract_audio">Save as audio</string>

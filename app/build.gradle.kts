@@ -114,7 +114,7 @@ android {
                 signingConfig = signingConfigs.getByName("githubPublish")
             }
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Lumìria Vídeo Downloader")
+            resValue("string", "app_name", "Lumìria Media Downloader")
         }
     }
 
@@ -129,7 +129,7 @@ android {
         create("githubPreview") {
             dimension = "publishChannel"
             applicationIdSuffix = ".preview"
-            resValue("string", "app_name", "Lumìria Vídeo Downloader")
+            resValue("string", "app_name", "Lumìria Media Downloader")
         }
 
         create("fdroid") {
