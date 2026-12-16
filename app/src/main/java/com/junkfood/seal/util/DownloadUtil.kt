@@ -198,7 +198,7 @@ object DownloadUtil {
                         Request.Builder()
                             .url(url)
                             .header("User-Agent", "Mozilla/5.0 (Android) Lumiria")
-                            .get()
+                            .head()
                             .build()
                     )
                     .execute()
