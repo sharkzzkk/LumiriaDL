@@ -42,6 +42,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import java.util.Locale
 
 object DownloadUtil {
@@ -56,6 +58,8 @@ object DownloadUtil {
     }
 
     private val jsonFormat = Json { ignoreUnknownKeys = true }
+
+    private val pinterestRedirectClient = OkHttpClient()
 
     private const val TAG = "DownloadUtil"
 
@@ -90,7 +94,7 @@ object DownloadUtil {
     ): Result<YoutubeDLInfo> =
         YoutubeDL.runCatching {
             ToastUtil.makeToastSuspend(context.getString(R.string.fetching_playlist_info))
-            val request = YoutubeDLRequest(playlistURL)
+            val request = YoutubeDLRequest(resolvePinterestUrl(playlistURL))
             with(request) {
                 //            addOption("--compat-options", "no-youtube-unavailable-videos")
                 addOption("--flat-playlist")
@@ -145,7 +149,7 @@ object DownloadUtil {
     ): Result<VideoInfo> {
         with(preferences) {
             val request =
-                YoutubeDLRequest(url).apply {
+                YoutubeDLRequest(resolvePinterestUrl(url)).apply {
                     addOption("-o", BASENAME)
                     if (restrictFilenames) {
                         addOption("--restrict-filenames")
@@ -184,6 +188,26 @@ object DownloadUtil {
                 }
             return getVideoInfo(request, taskKey)
         }
+    }
+
+    private fun resolvePinterestUrl(url: String): String {
+        if (!PinterestSupport.isShortUrl(url)) return url
+        return runCatching {
+                pinterestRedirectClient
+                    .newCall(
+                        Request.Builder()
+                            .url(url)
+                            .header("User-Agent", "Mozilla/5.0 (Android) Lumiria")
+                            .get()
+                            .build()
+                    )
+                    .execute()
+                    .use { response ->
+                        PinterestSupport.canonicalUrlFromRedirect(response.request.url.toString())
+                            ?: response.request.url.toString()
+                    }
+            }
+            .getOrDefault(url)
     }
 
     @Serializable
@@ -675,13 +699,15 @@ object DownloadUtil {
                     // formats. Download that media URL as the primary file, not just a thumbnail.
                     videoInfo.thumbnail!!
                 } else {
-                    playlistUrl.ifEmpty {
-                        videoInfo.originalUrl
-                            ?: videoInfo.webpageUrl
-                            ?: return Result.failure(
-                                Throwable(context.getString(R.string.fetch_info_error_msg))
-                            )
-                    }
+                    resolvePinterestUrl(
+                        playlistUrl.ifEmpty {
+                            videoInfo.originalUrl
+                                ?: videoInfo.webpageUrl
+                                ?: return Result.failure(
+                                    Throwable(context.getString(R.string.fetch_info_error_msg))
+                                )
+                        }
+                    )
                 }
             val request = YoutubeDLRequest(url)
             val pathBuilder = StringBuilder()
