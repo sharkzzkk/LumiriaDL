@@ -15,6 +15,7 @@ O projeto é derivado da base do Seal e mantém a integração com `yt-dlp` e se
 ## Recursos
 
 - Download de vídeos, fotos, GIFs e áudio a partir de URLs compatíveis com `yt-dlp` (incluindo Pinterest, YouTube, Instagram, TikTok e centenas de outros sites).
+- Pins do Pinterest que retornam uma imagem sem formatos de vídeo são baixados como mídia principal, preservando o nome, diretório e histórico do download.
 - Compartilhamento direto de links para o Lumiria pelo menu do Android.
 - Download de playlists com seleção de intervalo.
 - Escolha de qualidade e formato de vídeo.

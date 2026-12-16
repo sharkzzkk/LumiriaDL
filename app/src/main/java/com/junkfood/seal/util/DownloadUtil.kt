@@ -670,12 +670,18 @@ object DownloadUtil {
 
         with(downloadPreferences) {
             val url =
-                playlistUrl.ifEmpty {
-                    videoInfo.originalUrl
-                        ?: videoInfo.webpageUrl
-                        ?: return Result.failure(
-                            Throwable(context.getString(R.string.fetch_info_error_msg))
-                        )
+                if (playlistUrl.isEmpty() && PinterestSupport.isImageOnlyPin(videoInfo)) {
+                    // Image pins may expose metadata and an original image URL but no video
+                    // formats. Download that media URL as the primary file, not just a thumbnail.
+                    videoInfo.thumbnail!!
+                } else {
+                    playlistUrl.ifEmpty {
+                        videoInfo.originalUrl
+                            ?: videoInfo.webpageUrl
+                            ?: return Result.failure(
+                                Throwable(context.getString(R.string.fetch_info_error_msg))
+                            )
+                    }
                 }
             val request = YoutubeDLRequest(url)
             val pathBuilder = StringBuilder()
