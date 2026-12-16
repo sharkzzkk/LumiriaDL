@@ -203,6 +203,7 @@ fun DownloadDialog(
         sheetState = sheetState,
         contentPadding = PaddingValues(),
         onDismissRequest = { onActionPost(Action.HideSheet) },
+        blurBehind = false,
     ) {
         DownloadDialogContent(
             modifier = modifier,

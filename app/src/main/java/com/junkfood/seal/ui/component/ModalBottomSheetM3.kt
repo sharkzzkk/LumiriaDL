@@ -45,6 +45,7 @@ fun SealModalBottomSheet(
     onDismissRequest: () -> Unit,
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp),
     properties: ModalBottomSheetProperties = ModalBottomSheetDefaults.properties,
+    blurBehind: Boolean = true,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val colors = IosTheme.colors
@@ -70,7 +71,7 @@ fun SealModalBottomSheet(
             }
         },
     ) {
-        com.junkfood.seal.ui.ios.IosBehindBlur()
+        if (blurBehind) com.junkfood.seal.ui.ios.IosBehindBlur()
         Column(modifier = Modifier.padding(paddingValues = contentPadding)) {
             content()
             Spacer(modifier = Modifier.height(28.dp))
