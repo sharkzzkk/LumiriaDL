@@ -1,6 +1,6 @@
 # Lumiria
 
-> **Lumiria Vídeo Downloader** — aplicativo Android para baixar vídeos, áudios, thumbnails e playlists usando `yt-dlp`.
+> **Lumiria Media Downloader** — aplicativo Android para baixar vídeos, fotos, GIFs, áudios, thumbnails e playlists usando `yt-dlp` (com suporte aprimorado a Pinterest).
 
 [![Android Release](https://github.com/sharkzzkk/LumiriaDL/actions/workflows/android-release.yml/badge.svg)](https://github.com/sharkzzkk/LumiriaDL/actions/workflows/android-release.yml)
 [![Última release](https://img.shields.io/github/v/release/sharkzzkk/LumiriaDL?include_prereleases&label=release)](https://github.com/sharkzzkk/LumiriaDL/releases)
@@ -14,7 +14,7 @@ O projeto é derivado da base do Seal e mantém a integração com `yt-dlp` e se
 
 ## Recursos
 
-- Download de vídeos e áudio a partir de URLs compatíveis com `yt-dlp`.
+- Download de vídeos, fotos, GIFs e áudio a partir de URLs compatíveis com `yt-dlp` (incluindo Pinterest, YouTube, Instagram, TikTok e centenas de outros sites).
 - Compartilhamento direto de links para o Lumiria pelo menu do Android.
 - Download de playlists com seleção de intervalo.
 - Escolha de qualidade e formato de vídeo.
